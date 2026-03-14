@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Y4SH 2 Level Predictor</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    font-family:Arial;
+    text-align:center;
+    color:white;
+}
+.container{ padding:20px; }
+h1{ color:#D800FF; }
+
+.box{
+    background:#111;
+    border:2px solid #D800FF;
+    border-radius:20px;
+    padding:20px;
+    margin:15px auto;
+    width:90%;
+    max-width:400px;
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    width:80%;
+}
+
+button{
+    background:#D800FF;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    border-radius:30px;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#222;
+    border-radius:10px;
+    margin-top:10px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#D800FF;
+    transition:0.3s;
+}
+
+.result{
+    font-size:22px;
+    margin-top:15px;
+    color:#00ffcc;
+}
+
+.history{
+    margin-top:15px;
+    font-size:14px;
+    color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Y4SH 2 LEVEL PREDICTOR</h1>
+
+<div class="box">
+<input type="number" id="numberInput" placeholder="Enter Number (1-100)">
+<br>
+<button onclick="startPrediction()">START</button>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="result" id="result"></div>
+<div class="history" id="history"></div>
+</div>
+</div>
+
+<script>
+let historyList = [];
+
+function startPrediction(){
+let input = document.getElementById("numberInput").value;
+let resultDiv = document.getElementById("result");
+let progress = document.getElementById("progressBar");
+
+if(input === "" || input < 1 || input > 100){
+alert("Enter number between 1 to 100");
+return;
+}
+
+progress.style.width = "0%";
+resultDiv.innerHTML = "Processing...";
+
+let width = 0;
+let interval = setInterval(function(){
+width += 5;
+progress.style.width = width + "%";
+
+if(width >= 100){
+clearInterval(interval);
+calculateResult(parseInt(input));
+}
+},100);
+}
+
+function calculateResult(number){
+
+let level1 = number <= 50 ? "SMALL" : "BIG";
+let predictedNumber = Math.floor(Math.random() * 100) + 1;
+
+let finalResult = 
+"Level 1: " + level1 + "<br>Level 2 Number: " + predictedNumber;
+
+document.getElementById("result").innerHTML = finalResult;
+
+historyList.unshift("Input: " + number + 
+" → " + level1 + " | L2: " + predictedNumber);
+
+if(historyList.length > 5){
+historyList.pop();
+}
+
+document.getElementById("history").innerHTML =
+"<b>Last Results:</b><br>" + historyList.join("<br>");
+}
+</script>
+
+</body>
+</html>
